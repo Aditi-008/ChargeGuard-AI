@@ -1,154 +1,151 @@
 # 🛡️ ChargeGuard AI
 
-### AI-Powered Chargeback Risk Detection & Decision Intelligence
+### AI-Powered Chargeback Risk Intelligence & Transaction Decision Engine
 
-> **Detect risk. Understand why. Take the right action.**
+> **Detect risk. Explain the decision. Protect merchant revenue.**
 
-ChargeGuard AI is a defense-first machine learning application designed to help merchants identify potentially risky transactions **before they turn into costly chargebacks**.
+ChargeGuard AI is a machine-learning-powered transaction risk assessment system designed to help merchants identify potentially risky transactions before they result in chargebacks or financial loss.
 
-Instead of returning only a probability score, ChargeGuard converts machine-learning predictions into an actionable business decision:
+Instead of providing only a binary **fraud / not-fraud** prediction, ChargeGuard converts transaction-level behavioral signals into an actionable risk decision:
 
 **LOW → APPROVE**  
 **MEDIUM → VERIFY**  
 **HIGH → HOLD**
 
-The platform also provides explainable risk signals, model intelligence, and financial-impact analysis to help merchants understand **why a transaction is risky and what they should do next**.
+The system combines a trained **Random Forest classifier**, transaction-level risk scoring, explainable risk signals, feature importance analysis, and a real-time web dashboard.
 
 ---
 
-# 🎯 Problem
+## 🚀 Why ChargeGuard?
 
-Chargebacks create a difficult trade-off for merchants.
+Chargebacks create a difficult problem for merchants:
 
-If merchants approve every transaction:
+A transaction may look legitimate at checkout but later result in:
 
-> They increase their exposure to fraud and chargeback losses.
+- Customer disputes
+- Refund-related losses
+- Chargeback fees
+- Operational investigation costs
+- Revenue leakage
+- Increased payment risk
+- False-positive customer friction
 
-If merchants block transactions too aggressively:
+A simple fraud classifier is often not enough.
 
-> Legitimate customers may be rejected, creating unnecessary friction and lost revenue.
+A business needs to know:
 
-A third problem is often overlooked:
+> **"How risky is this transaction?"**
 
-> A machine-learning score alone does not explain what a business team should actually do.
+But more importantly:
 
-ChargeGuard addresses all three.
+> **"Why is it risky, and what should I do about it?"**
 
-### The system combines:
-
-**Machine Learning + Risk Scoring + Explainability + Decision Intelligence**
-
-to transform a raw transaction into an actionable risk decision.
-
----
-
-# 💡 Our Solution
-
-ChargeGuard analyzes transaction attributes and historical customer behaviour to estimate the probability of a chargeback.
-
-The prediction is then transformed into three layers:
-
-### 01 — Risk Score
-
-Estimates the probability that a transaction belongs to the risky class.
-
-### 02 — Risk Intelligence
-
-Explains the important risk signals associated with the transaction.
-
-### 03 — Business Decision
-
-Converts the risk level into an operational action.
-
-| Risk Level | Risk Score | Recommended Action |
-|---|---:|---|
-| 🟢 LOW | `< 30%` | **APPROVE** |
-| 🟡 MEDIUM | `30% – 69.99%` | **VERIFY** |
-| 🔴 HIGH | `≥ 70%` | **HOLD** |
-
-This changes the workflow from:
-
-> **"What is the risk?"**
-
-to:
-
-> **"What should the merchant do?"**
+ChargeGuard AI addresses this by transforming a machine-learning prediction into an interpretable business decision.
 
 ---
 
-# 🧠 Machine Learning
+# 🎯 Problem Statement
 
-ChargeGuard currently uses a **Random Forest classifier** to estimate transaction-level chargeback risk.
+This project was developed for the **AI Risk Manager** track.
 
-The model combines:
+### Track
 
-- Transaction attributes
-- Customer history
-- Refund behaviour
-- Chargeback history
-- Transaction velocity
-- Device behaviour
-- Address consistency
+**AI Risk Manager**
+
+### Track objective
+
+Build a working detector, verifier, or auto-responder for a class of business loss with measured model performance.
+
+### ChargeGuard's focus
+
+ChargeGuard focuses on:
+
+> **Transaction-level chargeback risk assessment.**
+
+The goal is to identify transactions that exhibit behavioral characteristics associated with increased chargeback risk and recommend an appropriate business action.
 
 ---
 
-# 📊 Model Features
+# 💡 Core Idea
 
-The model currently uses the following features:
+ChargeGuard takes transaction attributes such as:
 
-| Feature | Description |
-|---|---|
-| `amount` | Transaction amount |
-| `account_age_days` | Age of the customer account |
-| `previous_orders` | Number of previous orders |
-| `previous_refunds` | Historical refund count |
-| `previous_chargebacks` | Historical chargeback count |
-| `transactions_last_1h` | Transactions during the previous hour |
-| `transactions_last_24h` | Transactions during the previous 24 hours |
-| `device_change` | Whether the customer changed device |
-| `billing_shipping_mismatch` | Whether billing and shipping information differ |
+- Transaction amount
+- Account age
+- Previous orders
+- Previous refunds
+- Previous chargebacks
+- Recent transaction velocity
+- Device changes
+- Billing/shipping mismatch
 
-These features provide three major categories of information:
+and sends them through a trained machine-learning model.
+
+The model returns a probability representing the estimated chargeback risk.
+
+That probability is then converted into a business-friendly risk level.
+
+### Risk mapping
+
+| Risk Score | Risk Level | Recommended Action |
+|---|---|---|
+| `< 30%` | 🟢 LOW | APPROVE |
+| `30–69.99%` | 🟡 MEDIUM | VERIFY |
+| `≥ 70%` | 🔴 HIGH | HOLD |
+
+This allows the ML prediction to become an operational decision rather than just a number.
+
+---
+
+# 🧠 System Architecture
 
 ```text
-Transaction Context
-        +
-Customer History
-        +
-Behavioural Signals
-        ↓
-Chargeback Risk
-
-                    TRANSACTION
-                         │
-                         ▼
-              ┌─────────────────────┐
-              │ Transaction Features │
-              └──────────┬──────────┘
-                         │
-                         ▼
-              ┌─────────────────────┐
-              │   Random Forest ML  │
-              │       Model         │
-              └──────────┬──────────┘
-                         │
-                         ▼
-                Chargeback Probability
-                         │
-                         ▼
-              ┌─────────────────────┐
-              │   Risk Engine       │
-              └──────────┬──────────┘
-                         │
-              ┌──────────┼──────────┐
-              ▼          ▼          ▼
-             LOW       MEDIUM      HIGH
-              │          │          │
-              ▼          ▼          ▼
-           APPROVE     VERIFY      HOLD
-                         │
-                         ▼
-               Explainable Signals
-                         │
-                         ▼
-                 Merchant Decision
+                    ┌─────────────────────────┐
+                    │      Merchant/User      │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │    ChargeGuard Web UI   │
+                    │     HTML + CSS + JS     │
+                    └────────────┬────────────┘
+                                 │
+                         Transaction JSON
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │       Flask API         │
+                    │       /predict          │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │     Input Validation    │
+                    │   + Feature Formatting  │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │    Random Forest ML     │
+                    │         Model           │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    ┌─────────────────────────┐
+                    │    Risk Probability     │
+                    │        0–100%            │
+                    └────────────┬────────────┘
+                                 │
+                    ┌────────────┴────────────┐
+                    ▼                         ▼
+          ┌──────────────────┐      ┌──────────────────┐
+          │ Risk Classification│      │ Explainability  │
+          │ LOW/MEDIUM/HIGH   │      │ Risk Signals    │
+          └─────────┬────────┘      └─────────┬────────┘
+                    │                         │
+                    └────────────┬────────────┘
+                                 ▼
+                    ┌─────────────────────────┐
+                    │     Business Decision   │
+                    │ APPROVE / VERIFY / HOLD │
+                    └─────────────────────────┘
