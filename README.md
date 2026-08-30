@@ -118,3 +118,37 @@ Customer History
 Behavioural Signals
         ↓
 Chargeback Risk
+
+                    TRANSACTION
+                         │
+                         ▼
+              ┌─────────────────────┐
+              │ Transaction Features │
+              └──────────┬──────────┘
+                         │
+                         ▼
+              ┌─────────────────────┐
+              │   Random Forest ML  │
+              │       Model         │
+              └──────────┬──────────┘
+                         │
+                         ▼
+                Chargeback Probability
+                         │
+                         ▼
+              ┌─────────────────────┐
+              │   Risk Engine       │
+              └──────────┬──────────┘
+                         │
+              ┌──────────┼──────────┐
+              ▼          ▼          ▼
+             LOW       MEDIUM      HIGH
+              │          │          │
+              ▼          ▼          ▼
+           APPROVE     VERIFY      HOLD
+                         │
+                         ▼
+               Explainable Signals
+                         │
+                         ▼
+                 Merchant Decision
