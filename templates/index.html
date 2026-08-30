@@ -1,0 +1,4853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChargeGuard AI — Chargeback Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #020617;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+
+        /* =====================================================
+           PREMIUM BLUE BACKGROUND
+        ===================================================== */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+
+            background:
+                radial-gradient(
+                    circle at 15% 15%,
+                    rgba(37, 99, 235, 0.28),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 85% 30%,
+                    rgba(14, 165, 233, 0.18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 50% 90%,
+                    rgba(59, 130, 246, 0.14),
+                    transparent 35%
+                );
+
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+
+            position: fixed;
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 55px 55px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent 85%
+                );
+
+            z-index: -2;
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           FLOATING LIGHTS
+        ===================================================== */
+
+        .orb {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+
+            border-radius: 50%;
+
+            filter: blur(120px);
+
+            opacity: .14;
+
+            pointer-events: none;
+
+            z-index: -1;
+
+            animation: floatOrb 12s ease-in-out infinite;
+        }
+
+        .orb.one {
+            background: #2563eb;
+            top: 10%;
+            left: -180px;
+        }
+
+        .orb.two {
+            background: #0ea5e9;
+            right: -180px;
+            top: 45%;
+            animation-delay: -5s;
+        }
+
+        .orb.three {
+            background: #6366f1;
+            bottom: -200px;
+            left: 40%;
+            animation-delay: -8s;
+        }
+
+        @keyframes floatOrb {
+
+            0%,100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-40px);
+            }
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            position: fixed;
+
+            top: 20px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: min(1120px, calc(100% - 32px));
+
+            height: 68px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 22px;
+
+            background:
+                rgba(3, 10, 28, 0.72);
+
+            border: 1px solid rgba(148,163,184,.16);
+
+            backdrop-filter: blur(22px);
+
+            border-radius: 20px;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,.25);
+        }
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            font-family: "Space Grotesk";
+
+            font-weight: 700;
+
+            font-size: 19px;
+
+            letter-spacing: -.5px;
+        }
+
+        .brand-icon {
+
+            width: 34px;
+            height: 34px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #06b6d4
+                );
+
+            box-shadow:
+                0 0 25px rgba(37,99,235,.5);
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+        .nav-link {
+
+            color: #94a3b8;
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            padding: 10px 14px;
+
+            border-radius: 10px;
+
+            transition: .3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+
+            color: white;
+
+            background:
+                rgba(59,130,246,.12);
+        }
+
+
+        /* =====================================================
+           SECTIONS
+        ===================================================== */
+
+        section {
+
+            min-height: 100vh;
+
+            padding:
+                150px 7vw
+                100px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+        }
+
+        .section-inner {
+
+            width: min(1180px, 100%);
+
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+
+            min-height: 100vh;
+
+            text-align: center;
+
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .eyebrow {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border-radius: 100px;
+
+            border: 1px solid rgba(96,165,250,.25);
+
+            background:
+                rgba(37,99,235,.08);
+
+            color: #93c5fd;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            letter-spacing: .08em;
+
+            text-transform: uppercase;
+
+            margin-bottom: 28px;
+        }
+
+        .status-dot {
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+            box-shadow:
+                0 0 12px #22c55e;
+        }
+
+        .hero h1 {
+
+            font-family: "Space Grotesk";
+
+            font-size:
+                clamp(54px, 8vw, 108px);
+
+            line-height: .95;
+
+            letter-spacing: -5px;
+
+            margin-bottom: 28px;
+        }
+
+        .gradient-text {
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #ffffff 10%,
+                    #60a5fa 45%,
+                    #22d3ee 75%
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+
+            max-width: 680px;
+
+            margin: auto;
+
+            color: #94a3b8;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+
+            margin-top: 40px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 14px;
+
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 15px 24px;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #0891b2
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            border: 0;
+
+            box-shadow:
+                0 12px 35px rgba(37,99,235,.3);
+
+            transition: .3s;
+        }
+
+        .primary-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 18px 45px rgba(37,99,235,.45);
+        }
+
+        .secondary-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 15px 24px;
+
+            border-radius: 13px;
+
+            border: 1px solid rgba(148,163,184,.2);
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            background:
+                rgba(15,23,42,.5);
+
+            transition: .3s;
+        }
+
+        .secondary-btn:hover {
+
+            background:
+                rgba(30,41,59,.8);
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           HERO LIVE STATS
+        ===================================================== */
+
+        .hero-stats {
+
+            margin-top: 55px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 50px;
+
+            flex-wrap: wrap;
+        }
+
+        .hero-stat-value {
+
+            font-family: "Space Grotesk";
+
+            font-size: 32px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #60a5fa,
+                    #22d3ee
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-stat-label {
+
+            margin-top: 6px;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            letter-spacing: .1em;
+
+            text-transform: uppercase;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           SCROLL INDICATOR
+        ===================================================== */
+
+        .scroll-indicator {
+
+            position: absolute;
+
+            bottom: 30px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            letter-spacing: .15em;
+
+            text-transform: uppercase;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .scroll-line {
+
+            width: 1px;
+            height: 38px;
+
+            background:
+                linear-gradient(
+                    #60a5fa,
+                    transparent
+                );
+
+            animation:
+                scrollPulse 2s infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,100% {
+                opacity: .3;
+                transform: scaleY(.6);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+
+
+        /* =====================================================
+           SECTION HEADER
+        ===================================================== */
+
+        .section-label {
+
+            color: #60a5fa;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: .15em;
+
+            text-transform: uppercase;
+
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+
+            font-family: "Space Grotesk";
+
+            font-size:
+                clamp(38px, 5vw, 66px);
+
+            line-height: 1;
+
+            letter-spacing: -3px;
+
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+
+            color: #94a3b8;
+
+            max-width: 620px;
+
+            line-height: 1.7;
+
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+           ANALYZER
+        ===================================================== */
+
+        #analyzer {
+
+            align-items: flex-start;
+        }
+
+        .analyzer-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.1fr)
+                minmax(350px, .9fr);
+
+            gap: 28px;
+
+            margin-top: 55px;
+        }
+
+        .glass-card {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(15,23,42,.82),
+                    rgba(2,6,23,.72)
+                );
+
+            border:
+                1px solid rgba(148,163,184,.14);
+
+            border-radius: 24px;
+
+            padding: 30px;
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.25);
+        }
+
+        .card-heading {
+
+            font-family: "Space Grotesk";
+
+            font-size: 21px;
+
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            margin-bottom: 26px;
+        }
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 16px;
+        }
+
+        .field {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .field input {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border-radius: 11px;
+
+            border:
+                1px solid rgba(148,163,184,.16);
+
+            background:
+                rgba(2,6,23,.65);
+
+            color: white;
+
+            outline: none;
+
+            transition: .25s;
+        }
+
+        .field input:focus {
+
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 3px rgba(59,130,246,.1);
+        }
+
+        .toggle-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+
+            margin-top: 18px;
+        }
+
+        .toggle {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 13px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid rgba(148,163,184,.12);
+
+            background:
+                rgba(15,23,42,.5);
+
+            color: #cbd5e1;
+
+            font-size: 12px;
+
+            cursor: pointer;
+        }
+
+        .toggle input {
+            accent-color: #3b82f6;
+        }
+
+        #scanButton {
+
+            width: 100%;
+
+            margin-top: 22px;
+
+            padding: 16px;
+
+            border: 0;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #0891b2
+                );
+
+            color: white;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 15px 35px rgba(37,99,235,.25);
+
+            transition: .3s;
+        }
+
+        #scanButton:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 20px 45px rgba(37,99,235,.4);
+        }
+
+        #scanButton:disabled {
+
+            opacity: .65;
+
+            cursor: wait;
+        }
+
+
+        /* =====================================================
+           RESULT PANEL
+        ===================================================== */
+
+        .result-panel {
+
+            min-height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+        }
+
+        .result-placeholder {
+
+            color: #475569;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            max-width: 260px;
+        }
+
+        .risk-ring {
+
+            width: 245px;
+            height: 245px;
+
+            position: relative;
+
+            margin: 20px auto 30px;
+        }
+
+        .risk-ring svg {
+
+            width: 100%;
+            height: 100%;
+
+            transform: rotate(-90deg);
+        }
+
+        .ring-bg {
+
+            fill: none;
+
+            stroke:
+                rgba(148,163,184,.08);
+
+            stroke-width: 10;
+        }
+
+        #riskRing {
+
+            fill: none;
+
+            stroke: #3b82f6;
+
+            stroke-width: 10;
+
+            stroke-linecap: round;
+
+            stroke-dasharray: 553;
+
+            stroke-dashoffset: 553;
+
+            transition:
+                stroke-dashoffset 1.2s ease,
+                stroke .4s ease;
+
+            filter:
+                drop-shadow(
+                    0 0 8px
+                    rgba(59,130,246,.5)
+                );
+        }
+
+        .risk-center {
+
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+        #riskScore {
+
+            font-family: "Space Grotesk";
+
+            font-size: 46px;
+
+            font-weight: 700;
+        }
+
+        #riskLevel {
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: .15em;
+        }
+
+        #riskAction {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            max-width: 250px;
+
+            line-height: 1.6;
+        }
+
+        #decisionText {
+
+            margin-top: 22px;
+
+            font-family: "Space Grotesk";
+
+            font-size: 26px;
+
+            font-weight: 800;
+
+            letter-spacing: .08em;
+        }
+
+
+        /* =====================================================
+           AI INTELLIGENCE
+        ===================================================== */
+
+        .intelligence-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 24px;
+
+            margin-top: 55px;
+        }
+
+        .full-span {
+            grid-column: 1 / -1;
+        }
+
+        .card-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 22px;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: .12em;
+
+            text-transform: uppercase;
+        }
+
+        .live-dot {
+
+            color: #22c55e;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .ai-decision-message {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+            color: #cbd5e1;
+
+            line-height: 1.7;
+        }
+
+        .ai-decision-message strong {
+
+            font-family: "Space Grotesk";
+
+            color: white;
+
+            font-size: 25px;
+
+            letter-spacing: -.5px;
+        }
+
+        .ai-decision-message span {
+
+            color: #94a3b8;
+
+            font-size: 14px;
+        }
+
+        .signal-container {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .signal-row {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            padding: 14px 16px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(255,255,255,.025);
+
+            border:
+                1px solid rgba(255,255,255,.05);
+        }
+
+        .signal-main {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 4px;
+        }
+
+        .signal-name {
+
+            color: #e2e8f0;
+
+            font-weight: 600;
+
+            font-size: 13px;
+        }
+
+        .signal-reason {
+
+            color: #64748b;
+
+            font-size: 11px;
+        }
+
+        .signal-impact {
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            padding: 6px 10px;
+
+            border-radius: 999px;
+
+            white-space: nowrap;
+        }
+
+        .signal-impact.high {
+
+            color: #fb7185;
+
+            background:
+                rgba(244,63,94,.1);
+        }
+
+        .signal-impact.medium {
+
+            color: #fbbf24;
+
+            background:
+                rgba(245,158,11,.1);
+        }
+
+        .signal-impact.low {
+
+            color: #4ade80;
+
+            background:
+                rgba(34,197,94,.1);
+        }
+
+        .empty-state {
+
+            color: #475569;
+
+            font-size: 13px;
+
+            padding: 10px 0;
+        }
+
+        .reason {
+
+            display: flex;
+
+            gap: 14px;
+
+            padding: 16px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(15,23,42,.55);
+
+            border:
+                1px solid rgba(148,163,184,.1);
+
+            margin-bottom: 12px;
+        }
+
+        .reason:last-child {
+            margin-bottom: 0;
+        }
+
+        .reason-icon {
+
+            width: 36px;
+            height: 36px;
+
+            min-width: 36px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 10px;
+
+            background:
+                rgba(59,130,246,.12);
+
+            color: #60a5fa;
+        }
+
+        .reason strong {
+
+            display: block;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+        .reason p {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+        .feature-row {
+
+            display: grid;
+
+            grid-template-columns: 180px 1fr 55px;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 17px;
+        }
+
+        .feature-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-row span {
+
+            color: #cbd5e1;
+
+            font-size: 12px;
+        }
+
+        .feature-row strong {
+
+            color: #60a5fa;
+
+            font-size: 12px;
+
+            text-align: right;
+        }
+
+        .bar {
+
+            height: 7px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(148,163,184,.08);
+
+            overflow: hidden;
+        }
+
+        .bar-fill {
+
+            height: 100%;
+
+            border-radius: inherit;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2563eb,
+                    #22d3ee
+                );
+
+            box-shadow:
+                0 0 14px
+                rgba(34,211,238,.25);
+
+            transition:
+                width 1s ease;
+        }
+
+
+        /* =====================================================
+           WHAT-IF SIMULATOR
+        ===================================================== */
+
+        .simulator-card {
+
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr;
+
+            gap: 24px;
+
+            margin-top: 55px;
+
+            padding: 30px;
+
+            border-radius: 24px;
+
+            border:
+                1px solid rgba(148,163,184,.14);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(15,23,42,.85),
+                    rgba(2,6,23,.72)
+                );
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.25);
+        }
+
+        .simulator-left {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .simulator-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 28px;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            letter-spacing: .12em;
+
+            text-transform: uppercase;
+
+            font-weight: 700;
+        }
+
+        .live-badge {
+
+            color: #22d3ee;
+        }
+
+        .simulator-controls {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 16px;
+        }
+
+        .sim-control {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .sim-control label {
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .sim-control input {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 13px 14px;
+
+            border-radius: 11px;
+
+            border:
+                1px solid rgba(148,163,184,.16);
+
+            background:
+                rgba(2,6,23,.65);
+
+            color: white;
+
+            outline: none;
+
+            transition: .25s;
+        }
+
+        .sim-control input:focus {
+
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 3px rgba(59,130,246,.1);
+        }
+
+        .simulator-result {
+
+            min-height: 220px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 20px;
+
+            border-radius: 20px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(59,130,246,.08),
+                    transparent 70%
+                );
+
+            border:
+                1px solid rgba(59,130,246,.1);
+        }
+
+        .result-label {
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            letter-spacing: .12em;
+
+            text-transform: uppercase;
+
+            font-weight: 700;
+        }
+
+        .simulation-risk {
+
+            font-family: "Space Grotesk";
+
+            font-size: 58px;
+
+            font-weight: 700;
+
+            letter-spacing: -3px;
+
+            margin-top: 12px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #3b82f6,
+                    #22d3ee
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .simulation-level {
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: .12em;
+
+            color: #f59e0b;
+        }
+
+        .simulation-action {
+
+            margin-top: 10px;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           FINANCIAL IMPACT
+        ===================================================== */
+
+        .impact-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 24px;
+
+            margin-top: 55px;
+        }
+
+        .impact-card {
+
+            padding: 32px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(15,23,42,.85),
+                    rgba(2,6,23,.7)
+                );
+
+            border:
+                1px solid rgba(148,163,184,.13);
+        }
+
+        .impact-number {
+
+            font-family: "Space Grotesk";
+
+            font-size: 44px;
+
+            margin: 15px 0 8px;
+        }
+
+        .impact-label {
+
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+        .impact-description {
+
+            margin-top: 25px;
+
+            color: #94a3b8;
+
+            line-height: 1.7;
+
+            font-size: 13px;
+        }
+
+        .impact-highlight {
+
+            margin-top: 25px;
+
+            padding: 18px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(37,99,235,.08);
+
+            border:
+                1px solid rgba(59,130,246,.15);
+
+            color: #93c5fd;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           VALIDATION & TRUST
+        ===================================================== */
+
+        .validation-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 24px;
+
+            margin-top: 55px;
+        }
+
+        .metrics-status {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            padding: 20px 0;
+        }
+
+
+        /* CONFUSION MATRIX */
+
+        .confusion-matrix {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 10px;
+
+            margin-top: 6px;
+        }
+
+        .confusion-cell {
+
+            padding: 18px;
+
+            border-radius: 14px;
+
+            text-align: center;
+
+            border:
+                1px solid rgba(148,163,184,.1);
+        }
+
+        .confusion-cell.tp {
+            background: rgba(34,197,94,.08);
+        }
+
+        .confusion-cell.tn {
+            background: rgba(59,130,246,.08);
+        }
+
+        .confusion-cell.fp {
+            background: rgba(245,158,11,.08);
+        }
+
+        .confusion-cell.fn {
+            background: rgba(244,63,94,.08);
+        }
+
+        .confusion-value {
+
+            font-family: "Space Grotesk";
+
+            font-size: 28px;
+
+            font-weight: 700;
+        }
+
+        .confusion-label {
+
+            margin-top: 4px;
+
+            color: #94a3b8;
+
+            font-size: 11px;
+
+            letter-spacing: .06em;
+
+            text-transform: uppercase;
+        }
+
+        .metric-row-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 10px;
+
+            margin-top: 18px;
+        }
+
+        .metric-chip {
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            background: rgba(255,255,255,.025);
+
+            border: 1px solid rgba(255,255,255,.05);
+
+            text-align: center;
+        }
+
+        .metric-chip-value {
+
+            font-family: "Space Grotesk";
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            color: #60a5fa;
+        }
+
+        .metric-chip-label {
+
+            margin-top: 4px;
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            letter-spacing: .06em;
+
+            text-transform: uppercase;
+        }
+
+
+        /* COST-THRESHOLD CHART */
+
+        .chart-wrap {
+
+            margin-top: 6px;
+
+            position: relative;
+        }
+
+        .chart-wrap svg {
+
+            width: 100%;
+
+            height: auto;
+
+            display: block;
+        }
+
+        .chart-caption {
+
+            margin-top: 14px;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+
+        /* BASELINE COMPARISON */
+
+        .baseline-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr auto 1fr;
+
+            align-items: center;
+
+            gap: 18px;
+
+            margin-top: 6px;
+        }
+
+        .baseline-col {
+
+            text-align: center;
+
+            padding: 22px 14px;
+
+            border-radius: 16px;
+
+            background: rgba(255,255,255,.025);
+
+            border: 1px solid rgba(255,255,255,.05);
+        }
+
+        .baseline-col.ml {
+
+            background: rgba(34,197,94,.06);
+
+            border-color: rgba(34,197,94,.15);
+        }
+
+        .baseline-title {
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            letter-spacing: .08em;
+
+            text-transform: uppercase;
+
+            font-weight: 700;
+        }
+
+        .baseline-value {
+
+            font-family: "Space Grotesk";
+
+            font-size: 26px;
+
+            font-weight: 700;
+
+            margin-top: 10px;
+        }
+
+        .baseline-vs {
+
+            color: #475569;
+
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+        .cost-reduction-badge {
+
+            margin-top: 20px;
+
+            padding: 14px 18px;
+
+            border-radius: 14px;
+
+            background: rgba(34,197,94,.08);
+
+            border: 1px solid rgba(34,197,94,.15);
+
+            color: #4ade80;
+
+            font-size: 13px;
+
+            text-align: center;
+
+            font-weight: 700;
+        }
+
+
+        /* FAIRNESS CHECK */
+
+        .fairness-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 14px;
+
+            margin-top: 6px;
+        }
+
+        .fairness-col {
+
+            padding: 20px;
+
+            border-radius: 14px;
+
+            background: rgba(255,255,255,.025);
+
+            border: 1px solid rgba(255,255,255,.05);
+            text-align: center;
+        }
+
+        .fairness-value {
+
+            font-family: "Space Grotesk";
+
+            font-size: 26px;
+
+            font-weight: 700;
+
+            color: #fbbf24;
+        }
+
+        .fairness-label {
+
+            margin-top: 6px;
+
+            color: #64748b;
+
+            font-size: 11px;
+        }
+
+
+        /* MODEL CARD */
+
+        .model-card-table {
+
+            margin-top: 6px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .model-card-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid rgba(255,255,255,.05);
+
+            font-size: 13px;
+        }
+
+        .model-card-row:last-child {
+            border-bottom: none;
+        }
+
+        .model-card-key {
+            color: #64748b;
+        }
+
+        .model-card-val {
+
+            color: #e2e8f0;
+
+            font-weight: 600;
+
+            text-align: right;
+        }
+
+        .limitations-list {
+
+            margin-top: 16px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .limitations-list li {
+
+            list-style: none;
+
+            padding: 12px 14px;
+
+            border-radius: 12px;
+
+            background: rgba(245,158,11,.05);
+
+            border: 1px solid rgba(245,158,11,.1);
+
+            color: #cbd5e1;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+
+        /* STABILITY */
+
+        .stability-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 6px;
+
+            font-size: 13px;
+        }
+
+        .stability-table th {
+
+            text-align: left;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            letter-spacing: .06em;
+
+            text-transform: uppercase;
+
+            padding: 10px 8px;
+
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .stability-table td {
+
+            padding: 10px 8px;
+
+            border-bottom: 1px solid rgba(255,255,255,.04);
+
+            color: #e2e8f0;
+        }
+
+
+        /* DEFENSE-ONLY BANNER */
+
+        .defense-banner {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 16px;
+
+            padding: 24px;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(34,197,94,.07),
+                    rgba(15,23,42,.5)
+                );
+
+            border: 1px solid rgba(34,197,94,.18);
+        }
+
+        .defense-icon {
+
+            width: 42px;
+            height: 42px;
+
+            min-width: 42px;
+
+            border-radius: 12px;
+
+            display: grid;
+
+            place-items: center;
+
+            background: rgba(34,197,94,.12);
+
+            color: #4ade80;
+
+            font-size: 18px;
+        }
+
+        .defense-text strong {
+
+            display: block;
+
+            color: white;
+
+            font-size: 15px;
+
+            margin-bottom: 6px;
+        }
+
+        .defense-text p {
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           FINAL CTA
+        ===================================================== */
+
+        .cta {
+
+            min-height: 75vh;
+
+            text-align: center;
+
+            justify-content: center;
+        }
+
+        .cta-box {
+
+            width: min(850px, 100%);
+
+            padding: 70px 40px;
+
+            border-radius: 30px;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(37,99,235,.16),
+                    transparent 55%
+                ),
+                rgba(15,23,42,.72);
+
+            border:
+                1px solid rgba(96,165,250,.16);
+
+            box-shadow:
+                0 40px 100px rgba(0,0,0,.3);
+        }
+
+        .cta h2 {
+
+            font-family: "Space Grotesk";
+
+            font-size:
+                clamp(40px, 6vw, 70px);
+
+            letter-spacing: -3px;
+
+            line-height: 1;
+
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+
+            color: #94a3b8;
+
+            max-width: 550px;
+
+            margin: auto;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           REVEAL ANIMATION
+        ===================================================== */
+
+        .reveal {
+
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                opacity .8s ease,
+                transform .8s ease;
+        }
+
+        .reveal.visible {
+
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width: 850px) {
+
+            .navbar {
+                width: calc(100% - 20px);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding:
+                    130px 20px
+                    80px;
+            }
+
+            .analyzer-grid,
+            .intelligence-grid,
+            .impact-grid,
+            .simulator-card,
+            .validation-grid,
+            .fairness-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .baseline-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-row-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .toggle-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-row {
+                grid-template-columns:
+                    130px 1fr 48px;
+            }
+
+            .simulator-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                letter-spacing: -3px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- BACKGROUND LIGHTS -->
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ===================================================== -->
+
+    <nav class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🛡
+            </div>
+
+            ChargeGuard
+            <span>AI</span>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="#hero" class="nav-link active">
+                Home
+            </a>
+
+            <a href="#analyzer" class="nav-link">
+                Analyzer
+            </a>
+
+            <a href="#intelligence" class="nav-link">
+                AI Intelligence
+            </a>
+
+            <a href="#simulator" class="nav-link">
+                Risk Simulator
+            </a>
+
+            <a href="#impact" class="nav-link">
+                Financial Impact
+            </a>
+
+            <a href="#validation" class="nav-link">
+                Validation
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
+
+    <section id="hero" class="hero">
+
+        <div class="hero-content reveal">
+
+            <div class="eyebrow">
+
+                <span class="status-dot"></span>
+
+                AI-Powered Transaction Protection
+
+            </div>
+
+
+            <h1>
+
+                Stop chargebacks
+                <br>
+
+                <span class="gradient-text">
+                    before they happen.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                ChargeGuard AI analyzes transaction behavior,
+                identifies hidden risk signals and turns
+                machine-learning predictions into real-time
+                business decisions.
+
+            </p>
+
+
+            <div class="hero-actions">
+
+                <a
+                    href="#analyzer"
+                    class="primary-btn"
+                >
+
+                    Analyze Transaction
+
+                    <span>→</span>
+
+                </a>
+
+
+                <a
+                    href="#intelligence"
+                    class="secondary-btn"
+                >
+
+                    Explore AI
+
+                </a>
+
+            </div>
+
+
+            <div class="hero-stats" id="heroStats">
+
+                <div class="hero-stat">
+
+                    <div class="hero-stat-value" id="heroRecall">
+                        —
+                    </div>
+
+                    <div class="hero-stat-label">
+                        Chargeback Recall
+                    </div>
+
+                </div>
+
+
+                <div class="hero-stat">
+
+                    <div class="hero-stat-value" id="heroCost">
+                        —
+                    </div>
+
+                    <div class="hero-stat-label">
+                        Test-Set Expected Cost
+                    </div>
+
+                </div>
+
+
+                <div class="hero-stat">
+
+                    <div class="hero-stat-value" id="heroTestCount">
+                        —
+                    </div>
+
+                    <div class="hero-stat-label">
+                        Held-Out Test Transactions
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="scroll-indicator">
+
+            Scroll to explore
+
+            <span class="scroll-line"></span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ANALYZER
+    ===================================================== -->
+
+    <section id="analyzer">
+
+        <div class="section-inner">
+
+            <div class="reveal">
+
+                <div class="section-label">
+                    01 / ANALYZER
+                </div>
+
+                <h2 class="section-title">
+                    Analyze every
+                    <span class="gradient-text">
+                        transaction.
+                    </span>
+                </h2>
+
+                <p class="section-description">
+
+                    Feed ChargeGuard transaction signals and
+                    our trained Random Forest model instantly
+                    calculates the probability of a chargeback.
+
+                </p>
+
+            </div>
+
+
+            <div class="analyzer-grid">
+
+
+                <!-- FORM -->
+
+                <div class="glass-card reveal">
+
+                    <div class="card-heading">
+                        Transaction Intelligence
+                    </div>
+
+                    <div class="card-subtitle">
+                        Enter transaction attributes
+                    </div>
+
+
+                    <form id="transactionForm">
+
+                        <div class="form-grid">
+
+
+                            <div class="field">
+
+                                <label>
+                                    Transaction Amount (₹)
+                                </label>
+
+                                <input
+                                    id="amount"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="500"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Account Age (days)
+                                </label>
+
+                                <input
+                                    id="account_age_days"
+                                    type="number"
+                                    min="0"
+                                    placeholder="180"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Previous Orders
+                                </label>
+
+                                <input
+                                    id="previous_orders"
+                                    type="number"
+                                    min="0"
+                                    placeholder="12"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Previous Refunds
+                                </label>
+
+                                <input
+                                    id="previous_refunds"
+                                    type="number"
+                                    min="0"
+                                    placeholder="1"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Previous Chargebacks
+                                </label>
+
+                                <input
+                                    id="previous_chargebacks"
+                                    type="number"
+                                    min="0"
+                                    placeholder="0"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Transactions / Last Hour
+                                </label>
+
+                                <input
+                                    id="transactions_last_1h"
+                                    type="number"
+                                    min="0"
+                                    placeholder="2"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Transactions / Last 24h
+                                </label>
+
+                                <input
+                                    id="transactions_last_24h"
+                                    type="number"
+                                    min="0"
+                                    placeholder="8"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="toggle-grid">
+
+                            <label class="toggle">
+
+                                <input
+                                    type="checkbox"
+                                    id="device_change"
+                                >
+
+                                Device changed
+
+                            </label>
+
+
+                            <label class="toggle">
+
+                                <input
+                                    type="checkbox"
+                                    id="billing_shipping_mismatch"
+                                >
+
+                                Billing / shipping mismatch
+
+                            </label>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            id="scanButton"
+                        >
+
+                            ⚡ ANALYZE TRANSACTION
+
+                            <span class="button-arrow">
+                                →
+                            </span>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- RESULT -->
+
+                <div
+                    class="glass-card result-panel reveal"
+                    id="resultPanel"
+                >
+
+                    <div
+                        class="result-placeholder"
+                        id="resultPlaceholder"
+                    >
+
+                        <div style="font-size:38px;margin-bottom:15px;">
+                            ◉
+                        </div>
+
+                        <strong
+                            style="
+                                color:#cbd5e1;
+                                display:block;
+                                margin-bottom:8px;
+                            "
+                        >
+                            Waiting for analysis
+                        </strong>
+
+                        Submit a transaction to generate
+                        a real-time ChargeGuard risk assessment.
+
+                    </div>
+
+
+                    <div
+                        id="resultContent"
+                        style="display:none;width:100%;"
+                    >
+
+                        <div class="section-label">
+                            LIVE RISK ASSESSMENT
+                        </div>
+
+
+                        <div class="risk-ring">
+
+                            <svg viewBox="0 0 200 200">
+
+                                <circle
+                                    class="ring-bg"
+                                    cx="100"
+                                    cy="100"
+                                    r="88"
+                                ></circle>
+
+                                <circle
+                                    id="riskRing"
+                                    cx="100"
+                                    cy="100"
+                                    r="88"
+                                ></circle>
+
+                            </svg>
+
+
+                            <div class="risk-center">
+
+                                <div id="riskScore">
+                                    0%
+                                </div>
+
+                                <div id="riskLevel">
+                                    —
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div id="riskAction">
+                            Awaiting analysis
+                        </div>
+
+
+                        <div id="decisionText">
+                            —
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         AI INTELLIGENCE
+    ===================================================== -->
+
+    <section id="intelligence">
+
+        <div class="section-inner">
+
+            <div class="reveal">
+
+                <div class="section-label">
+                    02 / AI INTELLIGENCE
+                </div>
+
+                <h2 class="section-title">
+
+                    Don't just get a score.
+                    <br>
+
+                    <span class="gradient-text">
+                        Understand why.
+                    </span>
+
+                </h2>
+
+                <p class="section-description">
+
+                    ChargeGuard transforms the model's prediction
+                    into explainable risk intelligence so a
+                    business team can understand and act.
+
+                </p>
+
+            </div>
+
+
+            <div class="intelligence-grid">
+
+
+                <!-- AI DECISION -->
+
+                <div class="glass-card full-span reveal">
+
+                    <div class="card-top">
+                        <span>AI DECISION</span>
+                        <span class="live-dot">● LIVE</span>
+                    </div>
+
+                    <div
+                        id="aiDecisionMessage"
+                        class="ai-decision-message"
+                    >
+
+                        <strong>
+                            Awaiting analysis
+                        </strong>
+
+                        <span>
+                            Analyze a transaction on the Analyzer
+                            step to generate a live AI decision.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RISK SIGNALS -->
+
+                <div class="glass-card reveal">
+
+                    <div class="card-top">
+                        <span>Risk Signals</span>
+                        <span>Model Input</span>
+                    </div>
+
+                    <div
+                        id="signalContainer"
+                        class="signal-container"
+                    >
+
+                        <div class="empty-state">
+                            Waiting for transaction analysis...
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURES -->
+
+                <div class="glass-card reveal">
+
+                    <div class="card-top">
+                        <span>Model Intelligence</span>
+                        <span>Random Forest</span>
+                    </div>
+
+                    <div class="card-subtitle" style="margin-bottom:20px;">
+                        Shows how sensitive this transaction's risk score
+                        is to each attribute, compared to a typical
+                        transaction — not the model's overall importance.
+                    </div>
+
+
+                    <div id="featureContainer">
+
+                        <div class="feature-row">
+
+                            <span>
+                                Waiting...
+                            </span>
+
+                            <div class="bar">
+
+                                <div
+                                    class="bar-fill"
+                                    style="width:0%"
+                                ></div>
+
+                            </div>
+
+                            <strong>
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REASONS -->
+
+                <div class="glass-card full-span reveal">
+
+                    <div class="card-top">
+                        <span>Why This Decision?</span>
+                        <span>Explainable AI</span>
+                    </div>
+
+
+                    <div id="reasonsContainer">
+
+                        <div class="reason">
+
+                            <div class="reason-icon">
+                                AI
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Run an analysis first
+                                </strong>
+
+                                <p>
+                                    Risk signals will appear here
+                                    after transaction analysis.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         WHAT-IF SIMULATOR
+    ===================================================== -->
+
+    <section id="simulator">
+
+        <div class="section-inner">
+
+            <div class="reveal">
+
+                <div class="section-label">
+                    03 / WHAT-IF SIMULATOR
+                </div>
+
+                <h2 class="section-title">
+
+                    Change the transaction.
+                    <br>
+
+                    <span class="gradient-text">
+                        See the risk move.
+                    </span>
+
+                </h2>
+
+                <p class="section-description">
+
+                    Explore how individual transaction attributes
+                    influence ChargeGuard's predicted risk, in
+                    real time.
+
+                </p>
+
+            </div>
+
+
+            <div class="simulator-card reveal">
+
+                <div class="simulator-left">
+
+                    <div class="simulator-header">
+
+                        <span>
+                            Live Transaction Model
+                        </span>
+
+                        <span class="live-badge">
+                            ● AI LIVE
+                        </span>
+
+                    </div>
+
+
+                    <div class="simulator-controls">
+
+                        <div class="sim-control">
+
+                            <label>
+                                Transaction Amount (₹)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="simAmount"
+                                value="800"
+                                min="0"
+                                oninput="
+                                document.getElementById('amount').value=this.value;
+                                runSimulation();
+                                "
+                            >
+
+                        </div>
+
+
+                        <div class="sim-control">
+
+                            <label>
+                                Account Age (days)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="simAge"
+                                value="60"
+                                min="0"
+                                oninput="
+                                document.getElementById('account_age_days').value=this.value;
+                                runSimulation();
+                                "
+                            >
+
+                        </div>
+
+
+                        <div class="sim-control">
+
+                            <label>
+                                Transactions / Hour
+                            </label>
+
+                            <input
+                                type="number"
+                                id="simVelocity"
+                                value="5"
+                                min="0"
+                                oninput="
+                                document.getElementById('transactions_last_1h').value=this.value;
+                                runSimulation();
+                                "
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="simulator-result">
+
+                    <div class="result-label">
+                        Predicted Chargeback Risk
+                    </div>
+
+                    <div
+                        id="simulationResult"
+                        class="simulation-result-content"
+                    >
+
+                        <div class="simulation-risk">
+                            --
+                        </div>
+
+                        <div class="simulation-level">
+                            WAITING FOR INPUT
+                        </div>
+
+                        <div class="simulation-action">
+                            ANALYZE TRANSACTION
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FINANCIAL IMPACT
+    ===================================================== -->
+
+    <section id="impact">
+
+        <div class="section-inner">
+
+            <div class="reveal">
+
+                <div class="section-label">
+                    04 / FINANCIAL IMPACT
+                </div>
+
+                <h2 class="section-title">
+
+                    Optimize for
+                    <span class="gradient-text">
+                        business cost.
+                    </span>
+
+                </h2>
+
+                <p class="section-description">
+
+                    ChargeGuard doesn't blindly optimize for
+                    accuracy. It considers the asymmetric
+                    financial cost of false positives and
+                    missed chargebacks.
+
+                </p>
+
+            </div>
+
+
+            <div class="impact-grid">
+
+
+                <div class="impact-card reveal">
+
+                    <div class="section-label">
+                        FALSE POSITIVE
+                    </div>
+
+                    <div class="impact-number">
+                        ₹100
+                    </div>
+
+                    <div class="impact-label">
+                        Prototype cost per unnecessary intervention
+                    </div>
+
+                    <div class="impact-description">
+
+                        A legitimate transaction incorrectly
+                        flagged can create friction, verification
+                        overhead and potential customer loss.
+
+                    </div>
+
+                </div>
+
+
+                <div class="impact-card reveal">
+
+                    <div class="section-label">
+                        FALSE NEGATIVE
+                    </div>
+
+                    <div class="impact-number">
+                        ₹2,000
+                    </div>
+
+                    <div class="impact-label">
+                        Prototype cost per missed chargeback
+                    </div>
+
+                    <div class="impact-description">
+
+                        Missing a fraudulent transaction can be
+                        significantly more expensive than
+                        temporarily verifying a legitimate one.
+
+                    </div>
+
+                </div>
+
+
+                <div class="impact-card reveal"
+                     style="grid-column:1/-1;">
+
+                    <div class="section-label">
+                        DECISION ENGINE
+                    </div>
+
+                    <div class="card-heading">
+                        Threshold optimization
+                    </div>
+
+                    <div class="impact-highlight">
+
+                        ChargeGuard evaluates multiple probability
+                        thresholds and selects the one that minimizes
+                        expected business cost on validation data.
+
+                        <br><br>
+
+                        <strong>
+                            This turns machine learning into a
+                            measurable business decision system.
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         VALIDATION & TRUST
+    ===================================================== -->
+
+    <section id="validation">
+
+        <div class="section-inner">
+
+            <div class="reveal">
+
+                <div class="section-label">
+                    05 / VALIDATION &amp; TRUST
+                </div>
+
+                <h2 class="section-title">
+
+                    Honest metrics.
+                    <br>
+
+                    <span class="gradient-text">
+                        No inflated claims.
+                    </span>
+
+                </h2>
+
+                <p class="section-description">
+
+                    Every number below is computed on a held-out
+                    test set the model never trained on — including
+                    the parts that don't flatter the model.
+
+                </p>
+
+            </div>
+
+
+            <div id="validationLoading" class="metrics-status">
+                Loading validation metrics…
+            </div>
+
+
+            <div id="validationContent" style="display:none;">
+
+
+                <div class="validation-grid">
+
+
+                    <!-- CONFUSION MATRIX -->
+
+                    <div class="glass-card reveal">
+
+                        <div class="card-heading">
+                            Confusion Matrix
+                        </div>
+
+                        <div class="card-subtitle">
+                            On the held-out test set, at the
+                            cost-optimal threshold
+                        </div>
+
+                        <div
+                            id="confusionMatrix"
+                            class="confusion-matrix"
+                        ></div>
+
+                        <div
+                            id="metricChips"
+                            class="metric-row-grid"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- COST VS THRESHOLD -->
+
+                    <div class="glass-card reveal">
+
+                        <div class="card-heading">
+                            Cost vs. Decision Threshold
+                        </div>
+
+                        <div class="card-subtitle">
+                            Expected business cost at every
+                            possible threshold
+                        </div>
+
+                        <div
+                            id="costChart"
+                            class="chart-wrap"
+                        ></div>
+
+                        <div
+                            id="chartCaption"
+                            class="chart-caption"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- BASELINE COMPARISON -->
+
+                    <div class="glass-card full-span reveal">
+
+                        <div class="card-heading">
+                            ML vs. a Naive Rule
+                        </div>
+
+                        <div class="card-subtitle">
+                            "Flag if amount &gt; ₹1000 OR
+                            account age &lt; 30 days" — the kind
+                            of rule a team might ship without ML
+                        </div>
+
+                        <div
+                            id="baselineComparison"
+                            class="baseline-grid"
+                        ></div>
+
+                        <div
+                            id="costReductionBadge"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- FAIRNESS CHECK -->
+
+                    <div class="glass-card reveal">
+
+                        <div class="card-heading">
+                            Fairness Check
+                        </div>
+
+                        <div class="card-subtitle">
+                            False-positive rate: new (&lt;90 day)
+                            accounts vs. established accounts
+                        </div>
+
+                        <div
+                            id="fairnessCheck"
+                            class="fairness-grid"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- STABILITY CHECK -->
+
+                    <div class="glass-card reveal">
+
+                        <div class="card-heading">
+                            Stability Across Seeds
+                        </div>
+
+                        <div class="card-subtitle">
+                            Same architecture, retrained with 5
+                            different random seeds
+                        </div>
+
+                        <table
+                            id="stabilityTable"
+                            class="stability-table"
+                        ></table>
+
+                    </div>
+
+
+                    <!-- MODEL CARD -->
+
+                    <div class="glass-card full-span reveal">
+
+                        <div class="card-heading">
+                            Model Card
+                        </div>
+
+                        <div class="card-subtitle">
+                            What this model is, what it was
+                            trained on, and where it falls short
+                        </div>
+
+                        <div
+                            id="modelCardTable"
+                            class="model-card-table"
+                        ></div>
+
+                        <ul
+                            id="limitationsList"
+                            class="limitations-list"
+                        ></ul>
+
+                    </div>
+
+
+                    <!-- DEFENSE-ONLY STATEMENT -->
+
+                    <div class="full-span reveal">
+
+                        <div class="defense-banner">
+
+                            <div class="defense-icon">
+                                ✓
+                            </div>
+
+                            <div class="defense-text">
+
+                                <strong>
+                                    Defense-only, by design
+                                </strong>
+
+                                <p>
+                                    ChargeGuard never auto-declines,
+                                    blocks, or charges anything. A
+                                    HIGH risk score only produces a
+                                    HOLD recommendation for human
+                                    review; MEDIUM only triggers a
+                                    VERIFY step-up. The model has no
+                                    code path that takes an
+                                    irreversible action on its own —
+                                    every output is a recommendation,
+                                    not a command.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FINAL CTA
+    ===================================================== -->
+
+    <section class="cta">
+
+        <div class="cta-box reveal">
+
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                ChargeGuard AI
+            </div>
+
+
+            <h2>
+
+                Every transaction
+                <br>
+
+                <span class="gradient-text">
+                    deserves intelligence.
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Predict risk. Explain decisions.
+                Reduce chargeback losses.
+
+            </p>
+
+
+            <div class="hero-actions">
+
+                <a
+                    href="#analyzer"
+                    class="primary-btn"
+                >
+                    Run another analysis →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =====================================================
+           EXISTING CHARGEGUARD ANALYZER LOGIC
+        ===================================================== */
+
+        const form =
+            document.getElementById("transactionForm");
+
+        const riskScore =
+            document.getElementById("riskScore");
+
+        const riskLevel =
+            document.getElementById("riskLevel");
+
+        const riskAction =
+            document.getElementById("riskAction");
+
+        const decisionText =
+            document.getElementById("decisionText");
+
+        const riskRing =
+            document.getElementById("riskRing");
+
+        const reasonsContainer =
+            document.getElementById("reasonsContainer");
+
+        const scanButton =
+            document.getElementById("scanButton");
+
+
+        function readTransactionFromForm() {
+
+            return {
+
+                amount:
+                    Number(
+                        document.getElementById(
+                            "amount"
+                        ).value
+                    ),
+
+                account_age_days:
+                    Number(
+                        document.getElementById(
+                            "account_age_days"
+                        ).value
+                    ),
+
+                previous_orders:
+                    Number(
+                        document.getElementById(
+                            "previous_orders"
+                        ).value
+                    ),
+
+                previous_refunds:
+                    Number(
+                        document.getElementById(
+                            "previous_refunds"
+                        ).value
+                    ),
+
+                previous_chargebacks:
+                    Number(
+                        document.getElementById(
+                            "previous_chargebacks"
+                        ).value
+                    ),
+
+                transactions_last_1h:
+                    Number(
+                        document.getElementById(
+                            "transactions_last_1h"
+                        ).value
+                    ),
+
+                transactions_last_24h:
+                    Number(
+                        document.getElementById(
+                            "transactions_last_24h"
+                        ).value
+                    ),
+
+                device_change:
+                    document.getElementById(
+                        "device_change"
+                    ).checked ? 1 : 0,
+
+                billing_shipping_mismatch:
+                    document.getElementById(
+                        "billing_shipping_mismatch"
+                    ).checked ? 1 : 0
+            };
+
+        }
+
+
+        form.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                scanButton.innerHTML =
+                    "⟳ ANALYZING TRANSACTION...";
+
+                scanButton.disabled = true;
+
+
+                const transaction =
+                    readTransactionFromForm();
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/predict",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify(
+                                        transaction
+                                    )
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+                    if (!result.success) {
+
+                        alert(result.error);
+
+                        return;
+
+                    }
+
+
+                    updateRisk(result);
+
+                    updateReasons(
+                        result.reasons
+                    );
+
+                    updateFeatures(
+                        result.feature_importance
+                    );
+
+                    updateDecision(result);
+
+                    updateSignals(result.signals);
+
+
+                    /* Show result */
+
+                    document.getElementById(
+                        "resultPlaceholder"
+                    ).style.display = "none";
+
+
+                    document.getElementById(
+                        "resultContent"
+                    ).style.display = "block";
+
+
+                    /* Smoothly move to result */
+
+                    setTimeout(() => {
+
+                        document.getElementById(
+                            "resultPanel"
+                        ).scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+
+                    }, 150);
+
+
+                }
+
+                catch(error) {
+
+                    alert(
+                        "Unable to connect to ChargeGuard AI."
+                    );
+
+                    console.error(error);
+
+                }
+
+                finally {
+
+                    scanButton.innerHTML =
+                        "⚡ ANALYZE TRANSACTION <span class='button-arrow'>→</span>";
+
+                    scanButton.disabled = false;
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           RISK
+        ===================================================== */
+
+        function updateRisk(result) {
+
+            const score = result.risk;
+
+
+            riskScore.textContent =
+                score.toFixed(1) + "%";
+
+
+            riskLevel.textContent =
+                result.risk_level;
+
+
+            riskAction.textContent =
+                result.action === "HOLD"
+
+                    ? "Transaction should be held"
+
+                    : result.action === "VERIFY"
+
+                        ? "Additional verification recommended"
+
+                        : "Transaction appears safe";
+
+
+            decisionText.textContent =
+                result.action;
+
+
+            const circumference = 553;
+
+
+            const offset =
+                circumference -
+                (score / 100) *
+                circumference;
+
+
+            riskRing.style.strokeDashoffset =
+                offset;
+
+
+            if (
+                result.risk_level === "HIGH"
+            ) {
+
+                riskRing.style.stroke =
+                    "#f43f5e";
+
+                riskLevel.style.color =
+                    "#f43f5e";
+
+                decisionText.style.color =
+                    "#f43f5e";
+
+            }
+
+            else if (
+                result.risk_level === "MEDIUM"
+            ) {
+
+                riskRing.style.stroke =
+                    "#f59e0b";
+
+                riskLevel.style.color =
+                    "#f59e0b";
+
+                decisionText.style.color =
+                    "#f59e0b";
+
+            }
+
+            else {
+
+                riskRing.style.stroke =
+                    "#22c55e";
+
+                riskLevel.style.color =
+                    "#22c55e";
+
+                decisionText.style.color =
+                    "#22c55e";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           REASONS
+        ===================================================== */
+
+        function updateReasons(reasons) {
+
+            reasonsContainer.innerHTML = "";
+
+
+            reasons.forEach(reason => {
+
+                const element =
+                    document.createElement("div");
+
+
+                element.className =
+                    "reason";
+
+
+                element.innerHTML = `
+
+                    <div class="reason-icon">
+                        ⚠
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            ${reason.title}
+                        </strong>
+
+                        <p>
+                            ${reason.description}
+                        </p>
+
+                    </div>
+
+                `;
+
+
+                reasonsContainer.appendChild(
+                    element
+                );
+
+            });
+
+        }
+
+
+        /* =====================================================
+           FEATURES
+        ===================================================== */
+
+        function updateFeatures(features) {
+
+            const container =
+                document.getElementById(
+                    "featureContainer"
+                );
+
+
+            container.innerHTML = "";
+
+
+            const sorted =
+                Object.entries(features)
+                    .sort(
+                        (a,b) =>
+                            b[1] - a[1]
+                    );
+
+
+            sorted.forEach(
+                ([name,value]) => {
+
+                    const row =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    row.className =
+                        "feature-row";
+
+
+                    const formatted =
+                        name
+                            .replaceAll(
+                                "_",
+                                " "
+                            )
+                            .replace(
+                                /\b\w/g,
+                                c =>
+                                    c.toUpperCase()
+                            );
+
+
+                    row.innerHTML = `
+
+                        <div>
+                            <span>
+                                ${formatted}
+                            </span>
+                        </div>
+
+                        <div class="bar">
+
+                            <div
+                                class="bar-fill"
+                                style="width:${value}%">
+                            </div>
+
+                        </div>
+
+                        <strong>
+                            ${value.toFixed(1)}%
+                        </strong>
+
+                    `;
+
+
+                    container.appendChild(
+                        row
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           AI DECISION MESSAGE
+        ===================================================== */
+
+        function updateDecision(result) {
+
+            const el =
+                document.getElementById(
+                    "aiDecisionMessage"
+                );
+
+
+            const summary =
+
+                result.action === "HOLD"
+
+                    ? "This transaction should be held for manual review before it settles."
+
+                    : result.action === "VERIFY"
+
+                        ? "Additional verification is recommended before this transaction is approved."
+
+                        : "This transaction appears safe and can be approved automatically.";
+
+
+            el.innerHTML = `
+
+                <strong>
+                    ${result.action}
+                </strong>
+
+                <span>
+                    ${result.risk.toFixed(1)}% predicted chargeback
+                    risk — ${result.risk_level} risk level.
+                    ${summary}
+                </span>
+
+            `;
+
+        }
+
+
+        /* =====================================================
+           RISK SIGNALS
+        ===================================================== */
+
+        function updateSignals(signals) {
+
+            const container =
+                document.getElementById(
+                    "signalContainer"
+                );
+
+
+            if (!signals || signals.length === 0) {
+
+                container.innerHTML =
+                    `<div class="empty-state">No signal data available.</div>`;
+
+                return;
+
+            }
+
+
+            /* Show HIGH/MEDIUM first, LOW signals last */
+
+            const order = {
+                HIGH: 0,
+                MEDIUM: 1,
+                LOW: 2
+            };
+
+
+            const sorted =
+                [...signals].sort(
+                    (a, b) =>
+                        (order[a.impact] ?? 3) -
+                        (order[b.impact] ?? 3)
+                );
+
+
+            container.innerHTML = "";
+
+
+            sorted.forEach(signal => {
+
+                const row =
+                    document.createElement("div");
+
+
+                row.className = "signal-row";
+
+
+                const impactClass =
+                    (signal.impact || "LOW").toLowerCase();
+
+
+                row.innerHTML = `
+
+                    <div class="signal-main">
+
+                        <span class="signal-name">
+                            ${signal.feature}
+                        </span>
+
+                        <span class="signal-reason">
+                            ${signal.reason}
+                        </span>
+
+                    </div>
+
+                    <span class="signal-impact ${impactClass}">
+                        ${(signal.impact || "LOW").toUpperCase()}
+                    </span>
+
+                `;
+
+
+                container.appendChild(row);
+
+            });
+
+        }
+
+
+        /* =====================================================
+           WHAT-IF SIMULATOR
+        ===================================================== */
+
+        let simulationInFlight = false;
+
+
+        async function runSimulation() {
+
+            const val = (id, fallback) => {
+
+                const raw =
+                    document.getElementById(id).value;
+
+                return raw === ""
+                    ? fallback
+                    : Number(raw);
+
+            };
+
+
+            const transaction = {
+
+                amount:
+                    val("amount", 800),
+
+                account_age_days:
+                    val("account_age_days", 60),
+
+                previous_orders:
+                    val("previous_orders", 5),
+
+                previous_refunds:
+                    val("previous_refunds", 0),
+
+                previous_chargebacks:
+                    val("previous_chargebacks", 0),
+
+                transactions_last_1h:
+                    val("transactions_last_1h", 5),
+
+                transactions_last_24h:
+                    val("transactions_last_24h", 8),
+
+                device_change:
+                    document.getElementById(
+                        "device_change"
+                    ).checked ? 1 : 0,
+
+                billing_shipping_mismatch:
+                    document.getElementById(
+                        "billing_shipping_mismatch"
+                    ).checked ? 1 : 0
+
+            };
+
+
+            const resultBox =
+                document.getElementById(
+                    "simulationResult"
+                );
+
+            const riskEl =
+                resultBox.querySelector(
+                    ".simulation-risk"
+                );
+
+            const levelEl =
+                resultBox.querySelector(
+                    ".simulation-level"
+                );
+
+            const actionEl =
+                resultBox.querySelector(
+                    ".simulation-action"
+                );
+
+
+            if (simulationInFlight) return;
+
+            simulationInFlight = true;
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/predict",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    transaction
+                                )
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (!result.success) {
+
+                    return;
+
+                }
+
+
+                riskEl.textContent =
+                    result.risk.toFixed(1) + "%";
+
+
+                levelEl.textContent =
+                    result.risk_level + " RISK";
+
+
+                actionEl.textContent =
+                    result.action === "HOLD"
+
+                        ? "Transaction would be held"
+
+                        : result.action === "VERIFY"
+
+                            ? "Verification would be required"
+
+                            : "Transaction would be approved";
+
+
+                /* Keep AI Intelligence section in sync */
+
+                updateDecision(result);
+
+                updateSignals(result.signals);
+
+
+                if (result.risk_level === "HIGH") {
+
+                    riskEl.style.backgroundImage =
+                        "linear-gradient(90deg,#f43f5e,#fb7185)";
+
+                    levelEl.style.color =
+                        "#f43f5e";
+
+                }
+
+                else if (result.risk_level === "MEDIUM") {
+
+                    riskEl.style.backgroundImage =
+                        "linear-gradient(90deg,#f59e0b,#fbbf24)";
+
+                    levelEl.style.color =
+                        "#f59e0b";
+
+                }
+
+                else {
+
+                    riskEl.style.backgroundImage =
+                        "linear-gradient(90deg,#22c55e,#4ade80)";
+
+                    levelEl.style.color =
+                        "#22c55e";
+
+                }
+
+            }
+
+            catch(error) {
+
+                console.error(error);
+
+            }
+
+            finally {
+
+                simulationInFlight = false;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SCROLL REVEAL
+        ===================================================== */
+
+        const revealElements =
+            document.querySelectorAll(
+                ".reveal"
+            );
+
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            entry.target.classList.add(
+                                "visible"
+                            );
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: .12
+                }
+            );
+
+
+        revealElements.forEach(
+            element =>
+                observer.observe(element)
+        );
+
+
+        /* =====================================================
+           ACTIVE NAVIGATION
+        ===================================================== */
+
+        const sections =
+            document.querySelectorAll(
+                "section[id]"
+            );
+
+        const navLinks =
+            document.querySelectorAll(
+                ".nav-link"
+            );
+
+
+        const sectionObserver =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            navLinks.forEach(
+                                link =>
+                                    link.classList.remove(
+                                        "active"
+                                    )
+                            );
+
+
+                            const active =
+                                document.querySelector(
+                                    `.nav-link[href="#${entry.target.id}"]`
+                                );
+
+
+                            if (active) {
+
+                                active.classList.add(
+                                    "active"
+                                );
+
+                            }
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: .45
+                }
+            );
+
+
+        sections.forEach(
+            section =>
+                sectionObserver.observe(
+                    section
+                )
+        );
+
+
+        /* =====================================================
+           VALIDATION & TRUST — FETCH /metrics
+        ===================================================== */
+
+        function formatMoney(value) {
+
+            return "₹" +
+                Number(value).toLocaleString("en-IN");
+
+        }
+
+
+        function renderConfusionMatrix(cm) {
+
+            const container =
+                document.getElementById(
+                    "confusionMatrix"
+                );
+
+            container.innerHTML = `
+
+                <div class="confusion-cell tp">
+                    <div class="confusion-value">
+                        ${cm.true_positive}
+                    </div>
+                    <div class="confusion-label">
+                        True Positive
+                    </div>
+                </div>
+
+                <div class="confusion-cell fn">
+                    <div class="confusion-value">
+                        ${cm.false_negative}
+                    </div>
+                    <div class="confusion-label">
+                        False Negative
+                    </div>
+                </div>
+
+                <div class="confusion-cell fp">
+                    <div class="confusion-value">
+                        ${cm.false_positive}
+                    </div>
+                    <div class="confusion-label">
+                        False Positive
+                    </div>
+                </div>
+
+                <div class="confusion-cell tn">
+                    <div class="confusion-value">
+                        ${cm.true_negative}
+                    </div>
+                    <div class="confusion-label">
+                        True Negative
+                    </div>
+                </div>
+
+            `;
+
+        }
+
+
+        function renderMetricChips(data) {
+
+            const container =
+                document.getElementById(
+                    "metricChips"
+                );
+
+            container.innerHTML = `
+
+                <div class="metric-chip">
+                    <div class="metric-chip-value">
+                        ${data.recall}%
+                    </div>
+                    <div class="metric-chip-label">
+                        Recall
+                    </div>
+                </div>
+
+                <div class="metric-chip">
+                    <div class="metric-chip-value">
+                        ${data.precision}%
+                    </div>
+                    <div class="metric-chip-label">
+                        Precision
+                    </div>
+                </div>
+
+                <div class="metric-chip">
+                    <div class="metric-chip-value">
+                        ${data.f1}%
+                    </div>
+                    <div class="metric-chip-label">
+                        F1
+                    </div>
+                </div>
+
+            `;
+
+        }
+
+
+        function renderCostChart(costCurve, optimalThreshold) {
+
+            const wrap =
+                document.getElementById("costChart");
+
+            const width = 400;
+            const height = 200;
+            const pad = 24;
+
+            const costs =
+                costCurve.map(p => p.cost);
+
+            const minCost = Math.min(...costs);
+            const maxCost = Math.max(...costs);
+
+            const xFor = t =>
+                pad + t * (width - pad * 2);
+
+            const yFor = c => {
+
+                if (maxCost === minCost) return height / 2;
+
+                return height - pad - (
+                    (c - minCost) / (maxCost - minCost)
+                ) * (height - pad * 2);
+
+            };
+
+
+            const points =
+                costCurve
+                    .map(p =>
+                        `${xFor(p.threshold)},${yFor(p.cost)}`
+                    )
+                    .join(" ");
+
+
+            const bestX = xFor(optimalThreshold);
+
+            const bestPoint =
+                costCurve.find(
+                    p => p.threshold === optimalThreshold
+                ) || costCurve[0];
+
+            const bestY = yFor(bestPoint.cost);
+
+
+            wrap.innerHTML = `
+
+                <svg viewBox="0 0 ${width} ${height}">
+
+                    <line
+                        x1="${pad}" y1="${height - pad}"
+                        x2="${width - pad}" y2="${height - pad}"
+                        stroke="rgba(148,163,184,.15)"
+                        stroke-width="1"
+                    ></line>
+
+                    <line
+                        x1="${pad}" y1="${pad}"
+                        x2="${pad}" y2="${height - pad}"
+                        stroke="rgba(148,163,184,.15)"
+                        stroke-width="1"
+                    ></line>
+
+                    <polyline
+                        points="${points}"
+                        fill="none"
+                        stroke="#3b82f6"
+                        stroke-width="2.5"
+                    ></polyline>
+
+                    <line
+                        x1="${bestX}" y1="${pad}"
+                        x2="${bestX}" y2="${height - pad}"
+                        stroke="#22d3ee"
+                        stroke-width="1"
+                        stroke-dasharray="4,4"
+                    ></line>
+
+                    <circle
+                        cx="${bestX}" cy="${bestY}"
+                        r="5"
+                        fill="#22d3ee"
+                    ></circle>
+
+                </svg>
+
+            `;
+
+
+            document.getElementById(
+                "chartCaption"
+            ).innerHTML = `
+                Selected threshold:
+                <strong style="color:#22d3ee;">
+                    ${(optimalThreshold * 100).toFixed(0)}%
+                </strong>
+                — chosen because it minimizes expected cost
+                on validation data (₹100 per false positive
+                vs. ₹2,000 per false negative).
+            `;
+
+        }
+
+
+        function renderBaseline(data) {
+
+            const container =
+                document.getElementById(
+                    "baselineComparison"
+                );
+
+            container.innerHTML = `
+
+                <div class="baseline-col">
+                    <div class="baseline-title">
+                        Naive Rule
+                    </div>
+                    <div class="baseline-value">
+                        ${formatMoney(data.baseline_cost)}
+                    </div>
+                </div>
+
+                <div class="baseline-vs">
+                    VS
+                </div>
+
+                <div class="baseline-col ml">
+                    <div class="baseline-title">
+                        ChargeGuard (ML)
+                    </div>
+                    <div class="baseline-value">
+                        ${formatMoney(data.ml_cost)}
+                    </div>
+                </div>
+
+            `;
+
+
+            const badge =
+                document.getElementById(
+                    "costReductionBadge"
+                );
+
+            if (data.cost_reduction_pct > 0) {
+
+                badge.innerHTML = `
+
+                    <div class="cost-reduction-badge">
+                        ${data.cost_reduction_pct}% lower
+                        expected cost than the naive rule
+                    </div>
+
+                `;
+
+            } else {
+
+                badge.innerHTML = "";
+
+            }
+
+        }
+
+
+        function renderFairness(fairness) {
+
+            const container =
+                document.getElementById(
+                    "fairnessCheck"
+                );
+
+            const newRate =
+                fairness.new_account_fp_rate;
+
+            const oldRate =
+                fairness.established_account_fp_rate;
+
+            container.innerHTML = `
+
+                <div class="fairness-col">
+                    <div class="fairness-value">
+                        ${newRate === null ? "—" : newRate + "%"}
+                    </div>
+                    <div class="fairness-label">
+                        New accounts
+                        (${fairness.new_account_count} in test set)
+                    </div>
+                </div>
+
+                <div class="fairness-col">
+                    <div class="fairness-value">
+                        ${oldRate === null ? "—" : oldRate + "%"}
+                    </div>
+                    <div class="fairness-label">
+                        Established accounts
+                        (${fairness.established_account_count} in test set)
+                    </div>
+                </div>
+
+            `;
+
+        }
+
+
+        function renderStability(stability) {
+
+            const table =
+                document.getElementById(
+                    "stabilityTable"
+                );
+
+            if (!stability || stability.length === 0) {
+
+                table.innerHTML = `
+                    <tr>
+                        <td class="metrics-status">
+                            Stability check unavailable for
+                            this model type.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+
+            }
+
+            const rows =
+                stability
+                    .map(s => `
+                        <tr>
+                            <td>Seed ${s.seed}</td>
+                            <td>${s.precision}%</td>
+                            <td>${s.recall}%</td>
+                        </tr>
+                    `)
+                    .join("");
+
+            table.innerHTML = `
+
+                <tr>
+                    <th>Run</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                </tr>
+
+                ${rows}
+
+            `;
+
+        }
+
+
+        function renderModelCard(card) {
+
+            const container =
+                document.getElementById(
+                    "modelCardTable"
+                );
+
+            const rows = [
+                ["Algorithm", card.algorithm],
+                ["Trees (n_estimators)", card.n_estimators ?? "—"],
+                ["Max depth", card.max_depth ?? "Unbounded"],
+                ["Features used", card.features_used.length],
+                ["Training rows", card.training_rows],
+                ["Test rows (held out)", card.test_rows],
+                ["Target column", card.target_column],
+                ["Optimal threshold", (card.optimal_threshold * 100).toFixed(0) + "%"]
+            ];
+
+            container.innerHTML =
+                rows
+                    .map(([key, val]) => `
+                        <div class="model-card-row">
+                            <span class="model-card-key">${key}</span>
+                            <span class="model-card-val">${val}</span>
+                        </div>
+                    `)
+                    .join("");
+
+
+            const list =
+                document.getElementById(
+                    "limitationsList"
+                );
+
+            list.innerHTML =
+                card.known_limitations
+                    .map(l => `<li>${l}</li>`)
+                    .join("");
+
+        }
+
+
+        function renderHeroStats(data) {
+
+            document.getElementById(
+                "heroRecall"
+            ).textContent =
+                data.recall + "%";
+
+            document.getElementById(
+                "heroCost"
+            ).textContent =
+                formatMoney(data.ml_cost);
+
+            document.getElementById(
+                "heroTestCount"
+            ).textContent =
+                data.test_size.toLocaleString("en-IN");
+
+        }
+
+
+        async function loadValidationMetrics() {
+
+            try {
+
+                const response =
+                    await fetch("/metrics");
+
+                const data =
+                    await response.json();
+
+
+                if (!data.success) {
+
+                    document.getElementById(
+                        "validationLoading"
+                    ).textContent =
+                        data.error ||
+                        "Validation metrics unavailable.";
+
+                    return;
+
+                }
+
+
+                renderConfusionMatrix(
+                    data.confusion_matrix
+                );
+
+                renderMetricChips(data);
+
+                renderCostChart(
+                    data.cost_curve,
+                    data.optimal_threshold
+                );
+
+                renderBaseline(data);
+
+                renderFairness(data.fairness);
+
+                renderStability(data.stability);
+
+                renderModelCard(data.model_card);
+
+                renderHeroStats(data);
+
+
+                document.getElementById(
+                    "validationLoading"
+                ).style.display = "none";
+
+                document.getElementById(
+                    "validationContent"
+                ).style.display = "block";
+
+
+                /* Re-observe newly shown reveal elements */
+
+                document
+                    .querySelectorAll(
+                        "#validationContent .reveal"
+                    )
+                    .forEach(el => {
+
+                        el.classList.add("visible");
+
+                    });
+
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                document.getElementById(
+                    "validationLoading"
+                ).textContent =
+                    "Unable to load validation metrics.";
+
+            }
+
+        }
+
+
+        loadValidationMetrics();
+
+
+    </script>
+
+</body>
+</html>
